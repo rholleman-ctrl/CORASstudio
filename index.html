@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CORAS Studio — Modulaire Risicomodelleringstool</title>
+  <title>CORAS Studio — Modular Risk Modeling Tool</title>
   <link rel="stylesheet" href="./css/tokens.css" />
   <link rel="stylesheet" href="./css/layout.css" />
   <link rel="stylesheet" href="./css/components.css" />
@@ -15,68 +15,68 @@
       <div class="topbar-brand">
         <span class="brand-badge" aria-hidden="true">C</span>
         <div class="brand-text">
-          <input id="project-title-input" class="project-title-input" type="text" value="Online Store — CORAS Analyse" aria-label="Projectnaam" />
+          <input id="project-title-input" class="project-title-input" type="text" value="Online Store — CORAS Analysis" aria-label="Project name" />
           <span class="brand-subtitle">CORAS Studio • ISO 31000 Model-Driven Risk Analysis</span>
         </div>
       </div>
 
-      <div class="topbar-tools" role="toolbar" aria-label="Tekengereedschap">
+      <div class="topbar-tools" role="toolbar" aria-label="Drawing tools">
         <div class="segmented-control">
-          <button id="tool-select" class="seg-btn active" data-tool="select" title="Selecteren & verplaatsen (V)">
-            <span class="icon-glyph">↖</span> Selecteer
+          <button id="tool-select" class="seg-btn active" data-tool="select" title="Select & move (V)">
+            <span class="icon-glyph">↖</span> Select
           </button>
-          <button id="tool-connect" class="seg-btn" data-tool="connect" title="Elementen verbinden met pijl (C)">
-            <span class="icon-glyph">↗</span> Verbind
+          <button id="tool-connect" class="seg-btn" data-tool="connect" title="Connect elements with arrow (C)">
+            <span class="icon-glyph">↗</span> Connect
           </button>
-          <button id="tool-pan" class="seg-btn" data-tool="pan" title="Canvas verplaatsen (H of Spatie)">
+          <button id="tool-pan" class="seg-btn" data-tool="pan" title="Pan canvas (H or Space)">
             <span class="icon-glyph">✋</span> Pan
           </button>
         </div>
 
         <div class="toolbar-divider"></div>
 
-        <button id="btn-undo" class="icon-btn" title="Ongedaan maken (Ctrl+Z)" disabled>↶</button>
-        <button id="btn-redo" class="icon-btn" title="Opnieuw uitvoeren (Ctrl+Y)" disabled>↷</button>
-        <button id="btn-duplicate" class="icon-btn" title="Selectie dupliceren (Ctrl+D)" disabled>⧉</button>
-        <button id="btn-delete" class="icon-btn danger" title="Verwijderen (Del)" disabled>🗑</button>
+        <button id="btn-undo" class="icon-btn" title="Undo (Ctrl+Z)" disabled>↶</button>
+        <button id="btn-redo" class="icon-btn" title="Redo (Ctrl+Y)" disabled>↷</button>
+        <button id="btn-duplicate" class="icon-btn" title="Duplicate selection (Ctrl+D)" disabled>⧉</button>
+        <button id="btn-delete" class="icon-btn danger" title="Delete (Del)" disabled>🗑</button>
 
         <div class="toolbar-divider"></div>
 
-        <label class="toggle-chip" title="Iconenstijl wisselen tussen Vector SVG en originele CORAS PNG-iconen">
+        <label class="toggle-chip" title="Switch icon style between Vector SVG and original CORAS PNG icons">
           <input id="toggle-icon-style" type="checkbox" />
-          <span>PNG-iconen</span>
+          <span>PNG icons</span>
         </label>
-        <label class="toggle-chip" title="Uitlijnen op raster">
+        <label class="toggle-chip" title="Snap to grid">
           <input id="toggle-snap-grid" type="checkbox" checked />
           <span>Grid</span>
         </label>
 
-        <button id="btn-theme-toggle" class="icon-btn" title="Schakel tussen licht en donker thema" aria-label="Thema wisselen">
+        <button id="btn-theme-toggle" class="icon-btn" title="Switch between light and dark theme" aria-label="Toggle theme">
           🌙
         </button>
       </div>
 
       <div class="topbar-actions">
-        <button id="btn-scale-modal" class="btn btn-ghost" title="Kansschalen beheren">Schalen</button>
-        <button id="btn-sample-project" class="btn btn-ghost" title="Laad ICOSSAR 2013 Online Store voorbeeld">Voorbeeld</button>
-        <button id="btn-new-project" class="btn btn-ghost" title="Start een leeg project">Nieuw</button>
-        <label class="btn btn-ghost file-btn" title="Open een opgeslagen JSON-project">
-          Openen
+        <button id="btn-scale-modal" class="btn btn-ghost" title="Manage likelihood scales">Scales</button>
+        <button id="btn-sample-project" class="btn btn-ghost" title="Load ICOSSAR 2013 Online Store example">Example</button>
+        <button id="btn-new-project" class="btn btn-ghost" title="Start an empty project">New</button>
+        <label class="btn btn-ghost file-btn" title="Open a saved JSON project">
+          Open
           <input id="input-import-json" type="file" accept=".json,application/json" hidden />
         </label>
         <div class="dropdown">
-          <button id="btn-export-menu" class="btn btn-primary">Exporteer ▾</button>
+          <button id="btn-export-menu" class="btn btn-primary">Export ▾</button>
           <div id="export-dropdown" class="dropdown-menu hidden">
             <button id="btn-export-svg" class="dropdown-item">Vector SVG (.svg)</button>
-            <button id="btn-export-png" class="dropdown-item">Hoge resolutie PNG (.png)</button>
-            <button id="btn-export-json" class="dropdown-item">Projectbestand (.json)</button>
+            <button id="btn-export-png" class="dropdown-item">High-resolution PNG (.png)</button>
+            <button id="btn-export-json" class="dropdown-item">Project file (.json)</button>
           </div>
         </div>
       </div>
     </header>
 
     <!-- Diagram Type Navigation Bar -->
-    <nav class="diagram-bar" aria-label="CORAS Diagramtypen">
+    <nav class="diagram-bar" aria-label="CORAS Diagram Types">
       <div id="diagram-tabs" class="diagram-tabs"></div>
       <div class="diagram-meta">
         <span id="diagram-description" class="diagram-desc"></span>
@@ -86,18 +86,18 @@
     <!-- Main 3-column Workspace -->
     <div class="workspace">
       <!-- Left Palette -->
-      <aside class="palette-panel" aria-label="CORAS Elementen">
+      <aside class="palette-panel" aria-label="CORAS Elements">
         <div class="panel-header">
-          <h2>Elementen</h2>
-          <span class="panel-hint">Sleep of klik</span>
+          <h2>Elements</h2>
+          <span class="panel-hint">Drag or click</span>
         </div>
         <div id="palette-list" class="palette-list"></div>
         <div class="palette-footer">
-          <p class="tip-title">Sneltips</p>
+          <p class="tip-title">Quick tips</p>
           <ul>
-            <li><strong>Verbinden:</strong> druk op <kbd>C</kbd> of sleep vanaf het blauwe bolletje op een element.</li>
-            <li><strong>Kwetsbaarheid:</strong> klik op een pijl om een rood hangslot toe te voegen.</li>
-            <li><strong>Change Mode:</strong> wijzig <em>Before / After</em> in het rechterpaneel.</li>
+            <li><strong>Connect:</strong> press <kbd>C</kbd> or drag from the blue handle on an element.</li>
+            <li><strong>Vulnerability:</strong> click an arrow to add a red padlock.</li>
+            <li><strong>Change Mode:</strong> change <em>Before / After</em> in the right panel.</li>
           </ul>
         </div>
       </aside>
@@ -117,23 +117,23 @@
 
         <!-- Floating Canvas Controls -->
         <div class="canvas-controls">
-          <button id="btn-zoom-out" class="ctrl-btn" title="Uitzoomen">−</button>
+          <button id="btn-zoom-out" class="ctrl-btn" title="Zoom out">−</button>
           <span id="zoom-readout" class="zoom-readout">100%</span>
-          <button id="btn-zoom-in" class="ctrl-btn" title="Inzoomen">+</button>
-          <button id="btn-fit-view" class="ctrl-btn" title="Passend in beeld">⤢</button>
+          <button id="btn-zoom-in" class="ctrl-btn" title="Zoom in">+</button>
+          <button id="btn-fit-view" class="ctrl-btn" title="Fit to view">⤢</button>
         </div>
 
         <div id="mode-banner" class="mode-banner hidden"></div>
       </main>
 
       <!-- Right Sidebar: Inspector, Calculus Analysis & Semantics -->
-      <aside class="right-panel" aria-label="Eigenschappen en Analyse">
+      <aside class="right-panel" aria-label="Properties and Analysis">
         <div class="panel-tabs" role="tablist">
-          <button class="panel-tab active" data-right-tab="inspector" role="tab" aria-selected="true">Eigenschappen</button>
+          <button class="panel-tab active" data-right-tab="inspector" role="tab" aria-selected="true">Properties</button>
           <button class="panel-tab" data-right-tab="analysis" role="tab" aria-selected="false">
-            Analyse <span id="calculus-badge" class="badge badge-neutral">0</span>
+            Analysis <span id="calculus-badge" class="badge badge-neutral">0</span>
           </button>
-          <button class="panel-tab" data-right-tab="semantics" role="tab" aria-selected="false">Semantiek</button>
+          <button class="panel-tab" data-right-tab="semantics" role="tab" aria-selected="false">Semantics</button>
         </div>
 
         <div id="tab-inspector" class="panel-content active"></div>
@@ -145,12 +145,12 @@
     <!-- Bottom Status Bar -->
     <footer class="statusbar">
       <div class="status-left">
-        <span id="status-counts">0 elementen • 0 relaties</span>
+        <span id="status-counts">0 elements • 0 relations</span>
         <span class="status-sep">|</span>
-        <span id="status-selection">Geen selectie</span>
+        <span id="status-selection">No selection</span>
       </div>
       <div class="status-right">
-        <span>Modulaire ES6-architectuur • 100% client-side</span>
+        <span>Modular ES6 architecture • 100% client-side</span>
       </div>
     </footer>
   </div>
@@ -159,20 +159,20 @@
   <div id="scale-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="scale-modal-title">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="scale-modal-title">Kansschaal configureren (per jaar)</h3>
-        <button id="btn-close-scale-modal" class="icon-btn" aria-label="Sluiten">✕</button>
+        <h3 id="scale-modal-title">Configure likelihood scale (per year)</h3>
+        <button id="btn-close-scale-modal" class="icon-btn" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
         <p class="muted-text">
-          Definieer de kwantitatieve intervallen (frequenties per jaar) voor kwalitatieve kanslabels.
-          De CORAS Calculus gebruikt deze schaal bij consistentiecontroles.
+          Define the quantitative intervals (frequencies per year) for qualitative likelihood labels.
+          The CORAS Calculus uses this scale for consistency checks.
         </p>
         <div id="scale-editor-rows" class="scale-rows"></div>
-        <button id="btn-add-scale-row" class="btn btn-ghost btn-sm">+ Niveau toevoegen</button>
+        <button id="btn-add-scale-row" class="btn btn-ghost btn-sm">+ Add level</button>
       </div>
       <div class="modal-footer">
-        <button id="btn-reset-scale" class="btn btn-ghost">Standaard (ICOSSAR)</button>
-        <button id="btn-save-scale" class="btn btn-primary">Opslaan</button>
+        <button id="btn-reset-scale" class="btn btn-ghost">Default (ICOSSAR)</button>
+        <button id="btn-save-scale" class="btn btn-primary">Save</button>
       </div>
     </div>
   </div>

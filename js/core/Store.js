@@ -25,7 +25,7 @@ export class Store {
     this.iconStyle = 'svg';
     this.snapToGrid = true;
     this.isCompleteDiagram = true;
-    this.semanticsLang = 'nl';
+    this.semanticsLang = 'en';
     let savedTheme = 'light';
     try {
       savedTheme = globalThis.localStorage?.getItem('coras-theme') || 'light';
@@ -166,7 +166,7 @@ export class Store {
       label: String(s.label).trim().toLowerCase(),
       min: Number(s.min) || 0,
       max: s.max === '' || s.max === 'Infinity' || s.max === Infinity ? Infinity : Number(s.max),
-      description: `[${s.min}, ${s.max === Infinity || s.max === 'Infinity' ? '∞' : s.max}) per jaar`,
+      description: `[${s.min}, ${s.max === Infinity || s.max === 'Infinity' ? '∞' : s.max}) per year`,
     }));
     this.bus.emit('state:changed', { reason: 'scale:updated' });
   }
@@ -211,7 +211,7 @@ export class Store {
     delete copyData.id;
     copyData.x += 40;
     copyData.y += 40;
-    copyData.label = `${copyData.label} (kopie)`;
+    copyData.label = `${copyData.label} (copy)`;
     return this.addNode(new CorasNode(copyData));
   }
 

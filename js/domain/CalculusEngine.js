@@ -86,9 +86,9 @@ export function analyzeDiagram(diagram, scale, { isComplete = true } = {}) {
         nodeLabel: node.label,
         status: 'incomplete_note',
         expectedText: formatInterval(expected),
-        assignedText: 'niet ingevuld',
+        assignedText: 'not set',
         formula,
-        message: `Geen kans toegekend aan "${node.label}". Op basis van inkomende paden wordt ${formatInterval(expected)} afgeleid.`,
+        message: `No likelihood assigned to "${node.label}". Based on incoming paths, ${formatInterval(expected)} is derived.`,
       });
       continue;
     }
@@ -102,7 +102,7 @@ export function analyzeDiagram(diagram, scale, { isComplete = true } = {}) {
         expectedText: formatInterval(expected),
         assignedText: `${node.likelihood} (${formatInterval(assigned)})`,
         formula,
-        message: `Consistent: toegekende waarde (${node.likelihood}) past binnen berekend bereik ${formatInterval(expected)}.`,
+        message: `Consistent: assigned value (${node.likelihood}) fits within calculated range ${formatInterval(expected)}.`,
       });
     } else if (!isComplete && assigned.min > expected.max) {
       checks.push({
@@ -112,7 +112,7 @@ export function analyzeDiagram(diagram, scale, { isComplete = true } = {}) {
         expectedText: formatInterval(expected),
         assignedText: `${node.likelihood} (${formatInterval(assigned)})`,
         formula,
-        message: `Consistent onder incompleet-aanname: toegekend (${node.likelihood}) is hoger dan berekend (${formatInterval(expected)}), wat wijst op aanvullende niet-gemodelleerde bronnen.`,
+        message: `Consistent under incomplete assumption: assigned (${node.likelihood}) is higher than calculated (${formatInterval(expected)}), indicating additional unmodeled sources.`,
       });
     } else {
       checks.push({
@@ -122,7 +122,7 @@ export function analyzeDiagram(diagram, scale, { isComplete = true } = {}) {
         expectedText: formatInterval(expected),
         assignedText: `${node.likelihood} (${formatInterval(assigned)})`,
         formula,
-        message: `Inconsistentie gedetecteerd: inkomende paden geven ${formatInterval(expected)}, maar "${node.label}" heeft ${node.likelihood} (${formatInterval(assigned)}). Controleer aannames of ontbrekende paden.`,
+        message: `Inconsistency detected: incoming paths yield ${formatInterval(expected)}, but "${node.label}" has ${node.likelihood} (${formatInterval(assigned)}). Check assumptions or missing paths.`,
       });
     }
   }
@@ -152,7 +152,7 @@ export function extractRiskSummary(diagram) {
           nodeId: node.id,
           name: node.label,
           likelihood: node.likelihood || '—',
-          asset: '(geen asset gekoppeld)',
+          asset: '(no asset linked)',
           consequence: node.riskLevel || '—',
         });
       } else {

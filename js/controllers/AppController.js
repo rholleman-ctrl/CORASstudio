@@ -44,14 +44,14 @@ export class AppController {
     document.getElementById('btn-sample-project').addEventListener('click', () => {
       this.store.loadProject(createSampleProject(), { resetHistory: true, activeDiagram: 'threat' });
       this.canvasController.fitToView();
-      this.notify('ICOSSAR 2013 Online Store-voorbeeld geladen.', 'success');
+      this.notify('ICOSSAR 2013 Online Store example loaded.', 'success');
     });
 
     document.getElementById('btn-new-project').addEventListener('click', () => {
-      if (confirm('Weet je zeker dat je een nieuw leeg project wilt starten?')) {
+      if (confirm('Are you sure you want to start a new empty project?')) {
         this.store.loadProject(createEmptyProject(), { resetHistory: true, activeDiagram: 'asset' });
         this.canvasController.fitToView();
-        this.notify('Nieuw leeg project aangemaakt.');
+        this.notify('New empty project created.');
       }
     });
 
@@ -61,9 +61,9 @@ export class AppController {
       try {
         await this.exportService.importJsonFile(file);
         this.canvasController.fitToView();
-        this.notify(`Project "${file.name}" succesvol geladen.`, 'success');
+        this.notify(`Project "${file.name}" loaded successfully.`, 'success');
       } catch (err) {
-        this.notify(err.message || 'Kon JSON-bestand niet laden.', 'error');
+        this.notify(err.message || 'Could not load JSON file.', 'error');
       } finally {
         e.target.value = '';
       }
@@ -79,15 +79,15 @@ export class AppController {
 
     document.getElementById('btn-export-svg').addEventListener('click', async () => {
       await this.exportService.exportSvg();
-      this.notify('SVG geëxporteerd.', 'success');
+      this.notify('SVG exported.', 'success');
     });
     document.getElementById('btn-export-png').addEventListener('click', async () => {
       await this.exportService.exportPng(2);
-      this.notify('PNG geëxporteerd (2× resolutie).', 'success');
+      this.notify('PNG exported (2× resolution).', 'success');
     });
     document.getElementById('btn-export-json').addEventListener('click', () => {
       this.exportService.exportJson();
-      this.notify('Project opgeslagen als JSON.', 'success');
+      this.notify('Project saved as JSON.', 'success');
     });
 
     document.querySelectorAll('[data-right-tab]').forEach((tab) => {
@@ -113,10 +113,10 @@ export class AppController {
     const renderScaleRows = (scale) => {
       rowsEl.innerHTML = scale.map((s, idx) => `
         <div class="scale-row" data-idx="${idx}">
-          <input type="text" class="sc-label" value="${s.label}" placeholder="Label (bijv. rare)" />
-          <input type="number" step="any" class="sc-min" value="${s.min}" placeholder="Min/jaar" />
-          <input type="text" class="sc-max" value="${s.max === Infinity ? 'Infinity' : s.max}" placeholder="Max of Infinity" />
-          <button class="icon-btn danger sc-del" title="Verwijder">✕</button>
+          <input type="text" class="sc-label" value="${s.label}" placeholder="Label (e.g. rare)" />
+          <input type="number" step="any" class="sc-min" value="${s.min}" placeholder="Min/year" />
+          <input type="text" class="sc-max" value="${s.max === Infinity ? 'Infinity' : s.max}" placeholder="Max or Infinity" />
+          <button class="icon-btn danger sc-del" title="Remove">✕</button>
         </div>
       `).join('');
 
@@ -141,7 +141,7 @@ export class AppController {
         <input type="text" class="sc-label" placeholder="Label" />
         <input type="number" step="any" class="sc-min" value="0" />
         <input type="text" class="sc-max" value="1" />
-        <button class="icon-btn danger sc-del" title="Verwijder">✕</button>
+        <button class="icon-btn danger sc-del" title="Remove">✕</button>
       `;
       row.querySelector('.sc-del').addEventListener('click', () => row.remove());
       rowsEl.appendChild(row);
@@ -161,12 +161,12 @@ export class AppController {
         .filter((s) => s.label);
 
       if (newScale.length === 0) {
-        this.notify('Voeg minimaal één kansniveau toe.', 'error');
+        this.notify('Add at least one likelihood level.', 'error');
         return;
       }
       this.store.setLikelihoodScale(newScale);
       modal.classList.add('hidden');
-      this.notify('Kansschaal opgeslagen en herrekend.', 'success');
+      this.notify('Likelihood scale saved and recalculated.', 'success');
     });
   }
 
@@ -225,10 +225,10 @@ export class AppController {
 
     const banner = document.getElementById('mode-banner');
     if (this.store.toolMode === 'connect') {
-      banner.textContent = 'Verbindmodus: klik achtereenvolgens op bron- en doelelement (Esc om te stoppen)';
+      banner.textContent = 'Connect mode: click source and target elements in order (Esc to cancel)';
       banner.classList.remove('hidden');
     } else if (this.store.toolMode === 'pan') {
-      banner.textContent = 'Panmodus: sleep om het canvas te verplaatsen';
+      banner.textContent = 'Pan mode: drag to move the canvas';
       banner.classList.remove('hidden');
     } else {
       banner.classList.add('hidden');
@@ -243,15 +243,15 @@ export class AppController {
     document.getElementById('btn-duplicate').disabled = this.store.selection?.kind !== 'node';
 
     const d = this.store.activeDiagram;
-    document.getElementById('status-counts').textContent = `${d.nodes.length} elementen • ${d.edges.length} relaties`;
+    document.getElementById('status-counts').textContent = `${d.nodes.length} elements • ${d.edges.length} relations`;
 
-    let selText = 'Geen selectie';
+    let selText = 'No selection';
     if (this.store.selection?.kind === 'node') {
       const n = d.getNode(this.store.selection.id);
-      if (n) selText = `Geselecteerd: ${n.spec.name} ("${n.label}")`;
+      if (n) selText = `Selected: ${n.spec.name} ("${n.label}")`;
     } else if (this.store.selection?.kind === 'edge') {
       const e = d.getEdge(this.store.selection.id);
-      if (e) selText = `Geselecteerd: Relatie (${e.relationType})`;
+      if (e) selText = `Selected: Relation (${e.relationType})`;
     }
     document.getElementById('status-selection').textContent = selText;
   }
@@ -262,7 +262,7 @@ export class AppController {
     const btn = document.getElementById('btn-theme-toggle');
     if (btn) {
       btn.textContent = isDark ? '☀️' : '🌙';
-      btn.title = isDark ? 'Schakel naar licht thema' : 'Schakel naar donker thema';
+      btn.title = isDark ? 'Switch to light theme' : 'Switch to dark theme';
     }
   }
 

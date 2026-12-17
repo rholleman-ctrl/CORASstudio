@@ -217,7 +217,7 @@ export class CanvasController {
     if (!this.store.connectSourceId) {
       this.store.connectSourceId = nodeId;
       this.renderer.render(this.store);
-      this.notify('Klik nu op het doelelement om de relatie te voltooien.');
+      this.notify('Now click the target element to complete the relation.');
     } else {
       const srcId = this.store.connectSourceId;
       this.store.connectSourceId = null;
@@ -231,7 +231,7 @@ export class CanvasController {
       this.notify(res.reason, 'error');
       this.renderer.render(this.store);
     } else {
-      this.notify('Relatie toegevoegd.', 'success');
+      this.notify('Relation added.', 'success');
     }
   }
 
@@ -250,12 +250,12 @@ export class CanvasController {
 
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
       e.preventDefault();
-      if (this.store.undo()) this.notify('Ongedaan gemaakt');
+      if (this.store.undo()) this.notify('Undone');
       return;
     }
     if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) {
       e.preventDefault();
-      if (this.store.redo()) this.notify('Opnieuw uitgevoerd');
+      if (this.store.redo()) this.notify('Redone');
       return;
     }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') {

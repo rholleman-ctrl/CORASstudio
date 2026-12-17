@@ -44,16 +44,16 @@ export class CorasDiagram {
 
   addEdge(sourceId, targetId, extra = {}) {
     if (sourceId === targetId) {
-      return { ok: false, reason: 'Een element kan niet met zichzelf worden verbonden.' };
+      return { ok: false, reason: 'An element cannot be connected to itself.' };
     }
     const source = this.getNode(sourceId);
     const target = this.getNode(targetId);
     if (!source || !target) {
-      return { ok: false, reason: 'Bron- of doelelement niet gevonden.' };
+      return { ok: false, reason: 'Source or target element not found.' };
     }
     const exists = this.edges.some((e) => e.sourceId === sourceId && e.targetId === targetId);
     if (exists) {
-      return { ok: false, reason: 'Deze relatie bestaat al.' };
+      return { ok: false, reason: 'This relation already exists.' };
     }
     const check = validateRelation(this.type, source.type, target.type);
     if (!check.valid) {

@@ -42,10 +42,10 @@ export class InspectorView {
     const vulns = d.edges.filter((e) => e.vulnerability).length;
     this.container.innerHTML = `
       <div class="empty-state">
-        <p><strong>Geen element geselecteerd</strong></p>
-        <p>Klik op een element of pijl in het diagram om eigenschappen, kansen, kwetsbaarheden of de <em>Change Mode</em> aan te passen.</p>
+        <p><strong>No element selected</strong></p>
+        <p>Click an element or arrow in the diagram to edit properties, likelihoods, vulnerabilities, or the <em>Change Mode</em>.</p>
         <hr style="border:none;border-top:1px solid var(--border-light);margin:14px 0;">
-        <p style="margin:0;">Huidig diagram: <strong>${d.nodes.length}</strong> elementen, <strong>${d.edges.length}</strong> relaties, <strong>${vulns}</strong> kwetsbaarheden.</p>
+        <p style="margin:0;">Current diagram: <strong>${d.nodes.length}</strong> elements, <strong>${d.edges.length}</strong> relations, <strong>${vulns}</strong> vulnerabilities.</p>
       </div>
     `;
   }
@@ -66,27 +66,27 @@ export class InspectorView {
       <div class="inspector-section">
         <h3>${escapeXml(spec.name)}</h3>
         <div class="field">
-          <label for="inp-node-label">Naam / Label</label>
+          <label for="inp-node-label">Name / Label</label>
           <textarea id="inp-node-label" rows="2">${escapeXml(node.label)}</textarea>
         </div>
 
         ${spec.supportsLikelihood ? `
           <div class="field">
-            <label for="inp-node-likelihood">${showLikelihoodAfter ? 'Kans / Frequentie (Before)' : 'Kans / Frequentie'}</label>
-            <input id="inp-node-likelihood" type="text" value="${escapeXml(node.likelihood)}" placeholder="bijv. rare, unlikely, 2:1y, 5:10y" />
-            <div class="field-hint">Ondersteunt schaalwaarden (rare, unlikely) of frequenties (20:1y, 5:10y).</div>
+            <label for="inp-node-likelihood">${showLikelihoodAfter ? 'Likelihood / Frequency (Before)' : 'Likelihood / Frequency'}</label>
+            <input id="inp-node-likelihood" type="text" value="${escapeXml(node.likelihood)}" placeholder="e.g. rare, unlikely, 2:1y, 5:10y" />
+            <div class="field-hint">Supports scale values (rare, unlikely) or frequencies (20:1y, 5:10y).</div>
           </div>
           ${showLikelihoodAfter ? `
             <div class="field">
-              <label for="inp-node-likelihood-after">Kans / Frequentie (After)</label>
-              <input id="inp-node-likelihood-after" type="text" value="${escapeXml(node.likelihoodAfter)}" placeholder="bijv. 20:10y of possible" />
+              <label for="inp-node-likelihood-after">Likelihood / Frequency (After)</label>
+              <input id="inp-node-likelihood-after" type="text" value="${escapeXml(node.likelihoodAfter)}" placeholder="e.g. 20:10y or possible" />
             </div>
           ` : ''}
         ` : ''}
 
         ${spec.supportsRiskLevel ? `
           <div class="field">
-            <label for="inp-node-risk">Risiconiveau</label>
+            <label for="inp-node-risk">Risk Level</label>
             <select id="inp-node-risk">${riskOpts}</select>
           </div>
         ` : ''}
@@ -95,30 +95,30 @@ export class InspectorView {
       <div class="inspector-section">
         <h3>CORAS Change Mode</h3>
         <div class="field">
-          <label for="inp-node-change">Wijzigingsstatus (Sectie 4.5)</label>
+          <label for="inp-node-change">Change Status (Section 4.5)</label>
           <select id="inp-node-change">${changeOpts}</select>
         </div>
       </div>
 
       <div class="inspector-section">
-        <h3>Afmeting &amp; Positie</h3>
+        <h3>Size &amp; Position</h3>
         <div class="field-row">
           <div class="field">
-            <label for="inp-node-w">Breedte</label>
+            <label for="inp-node-w">Width</label>
             <input id="inp-node-w" type="number" min="60" max="400" value="${Math.round(node.width)}" />
           </div>
           <div class="field">
-            <label for="inp-node-h">Hoogte</label>
+            <label for="inp-node-h">Height</label>
             <input id="inp-node-h" type="number" min="50" max="300" value="${Math.round(node.height)}" />
           </div>
         </div>
         <div class="field">
-          <label for="inp-node-notes">Toelichting / Aannames</label>
-          <textarea id="inp-node-notes" rows="2" placeholder="Optionele notities voor de analyse...">${escapeXml(node.notes)}</textarea>
+          <label for="inp-node-notes">Notes / Assumptions</label>
+          <textarea id="inp-node-notes" rows="2" placeholder="Optional notes for the analysis...">${escapeXml(node.notes)}</textarea>
         </div>
       </div>
 
-      <button id="btn-inspector-delete" class="btn btn-danger" style="width:100%;">Element verwijderen</button>
+      <button id="btn-inspector-delete" class="btn btn-danger" style="width:100%;">Delete element</button>
     `;
 
     this._bindNodeHandlers(node.id);
@@ -163,35 +163,35 @@ export class InspectorView {
 
     this.container.innerHTML = `
       <div class="inspector-section">
-        <h3>Relatie (${escapeXml(edge.relationType)})</h3>
+        <h3>Relation (${escapeXml(edge.relationType)})</h3>
         <p class="muted-text" style="margin-bottom:10px;">
           <strong>${escapeXml(src?.label || '?')}</strong> → <strong>${escapeXml(tgt?.label || '?')}</strong>
         </p>
 
         ${isImpact ? `
           <div class="field">
-            <label for="inp-edge-consequence">${isBeforeAfter ? 'Consequentie (Before)' : 'Consequentie'}</label>
-            <input id="inp-edge-consequence" type="text" value="${escapeXml(edge.consequence)}" placeholder="bijv. minor, moderate, major, high" />
+            <label for="inp-edge-consequence">${isBeforeAfter ? 'Consequence (Before)' : 'Consequence'}</label>
+            <input id="inp-edge-consequence" type="text" value="${escapeXml(edge.consequence)}" placeholder="e.g. minor, moderate, major, high" />
           </div>
           ${isBeforeAfter ? `
             <div class="field">
-              <label for="inp-edge-consequence-after">Consequentie (After)</label>
-              <input id="inp-edge-consequence-after" type="text" value="${escapeXml(edge.consequenceAfter)}" placeholder="bijv. high" />
+              <label for="inp-edge-consequence-after">Consequence (After)</label>
+              <input id="inp-edge-consequence-after" type="text" value="${escapeXml(edge.consequenceAfter)}" placeholder="e.g. high" />
             </div>
           ` : ''}
         ` : (edge.relationType === 'initiates' || edge.relationType === 'leads_to' ? `
           <div class="field">
             <label for="inp-edge-likelihood">
-              ${edge.relationType === 'initiates' ? 'Initiatiefrequentie' : 'Conditionele kans'}
+              ${edge.relationType === 'initiates' ? 'Initiation frequency' : 'Conditional likelihood'}
               ${isBeforeAfter ? ' (Before)' : ''}
             </label>
             <input id="inp-edge-likelihood" type="text" value="${escapeXml(edge.likelihood)}"
-                   placeholder="${edge.relationType === 'initiates' ? 'bijv. 5:1y' : 'bijv. 0.5 of 0.2'}" />
+                   placeholder="${edge.relationType === 'initiates' ? 'e.g. 5:1y' : 'e.g. 0.5 or 0.2'}" />
           </div>
           ${isBeforeAfter ? `
             <div class="field">
-              <label for="inp-edge-likelihood-after">Waarde (After)</label>
-              <input id="inp-edge-likelihood-after" type="text" value="${escapeXml(edge.likelihoodAfter)}" placeholder="bijv. 0.3" />
+              <label for="inp-edge-likelihood-after">Value (After)</label>
+              <input id="inp-edge-likelihood-after" type="text" value="${escapeXml(edge.likelihoodAfter)}" placeholder="e.g. 0.3" />
             </div>
           ` : ''}
         ` : '')}
@@ -199,18 +199,18 @@ export class InspectorView {
 
       ${allowVuln ? `
         <div class="inspector-section">
-          <h3>Kwetsbaarheid op pijl</h3>
+          <h3>Vulnerability on arrow</h3>
           <label class="checkbox-field">
             <input id="chk-edge-vuln" type="checkbox" ${hasVuln ? 'checked' : ''} />
-            <span>Toon kwetsbaarheid (rood hangslot)</span>
+            <span>Show vulnerability (red padlock)</span>
           </label>
           ${hasVuln ? `
             <div class="field">
-              <label for="inp-edge-vuln">Naam van kwetsbaarheid</label>
-              <input id="inp-edge-vuln" type="text" value="${escapeXml(edge.vulnerability)}" placeholder="bijv. Insufficient input validation" />
+              <label for="inp-edge-vuln">Vulnerability name</label>
+              <input id="inp-edge-vuln" type="text" value="${escapeXml(edge.vulnerability)}" placeholder="e.g. Insufficient input validation" />
             </div>
             <div class="field">
-              <label for="inp-edge-vuln-change">Change Mode kwetsbaarheid</label>
+              <label for="inp-edge-vuln-change">Vulnerability Change Mode</label>
               <select id="inp-edge-vuln-change">${changeOpts(edge.vulnerabilityChangeMode)}</select>
             </div>
           ` : ''}
@@ -218,14 +218,14 @@ export class InspectorView {
       ` : ''}
 
       <div class="inspector-section">
-        <h3>CORAS Change Mode (Pijl)</h3>
+        <h3>CORAS Change Mode (Arrow)</h3>
         <div class="field">
-          <label for="inp-edge-change">Wijzigingsstatus</label>
+          <label for="inp-edge-change">Change Status</label>
           <select id="inp-edge-change">${changeOpts(edge.changeMode)}</select>
         </div>
       </div>
 
-      <button id="btn-inspector-delete" class="btn btn-danger" style="width:100%;">Relatie verwijderen</button>
+      <button id="btn-inspector-delete" class="btn btn-danger" style="width:100%;">Delete relation</button>
     `;
 
     this._bindEdgeHandlers(edge.id);
@@ -251,7 +251,7 @@ export class InspectorView {
 
     this.container.querySelector('#chk-edge-vuln')?.addEventListener('change', (e) => {
       this.store.updateEdge(edgeId, {
-        vulnerability: e.target.checked ? 'Nieuwe kwetsbaarheid' : '',
+        vulnerability: e.target.checked ? 'New vulnerability' : '',
       });
       this.render();
     });

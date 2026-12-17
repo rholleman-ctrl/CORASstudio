@@ -224,7 +224,7 @@ export class SvgRenderer {
     const handle = node.type !== 'party'
       ? `<circle class="connect-handle" data-connect-from="${node.id}" cx="${node.width / 2 + 2}" cy="0" r="6"
                  fill="#2563eb" stroke="#ffffff" stroke-width="2">
-           <title>Sleep om te verbinden</title>
+           <title>Drag to connect</title>
          </circle>`
       : '';
 

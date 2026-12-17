@@ -18,7 +18,7 @@ const CHANGE_LABEL = {
   },
 };
 
-export function generateSemantics(diagram, lang = 'nl') {
+export function generateSemantics(diagram, lang = 'en') {
   const statements = [];
   const prefixOf = (mode) => CHANGE_LABEL[lang]?.[mode || 'standard'] || '';
 

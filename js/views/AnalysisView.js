@@ -40,14 +40,14 @@ export class AnalysisView {
 
     let checksHtml = '';
     if (!result.applicable) {
-      checksHtml = `<p class="muted-text">CORAS Calculus is van toepassing op <strong>Threat</strong>- en <strong>Treatment</strong>-diagrammen. Schakel naar een van deze diagrammen om kansberekeningen te controleren.</p>`;
+      checksHtml = `<p class="muted-text">CORAS Calculus applies to <strong>Threat</strong> and <strong>Treatment</strong> diagrams. Switch to one of these diagrams to check likelihood calculations.</p>`;
     } else if (result.checks.length === 0) {
-      checksHtml = `<p class="muted-text">Nog geen berekenbare paden met kansen gevonden in dit diagram.</p>`;
+      checksHtml = `<p class="muted-text">No computable paths with likelihoods found in this diagram yet.</p>`;
     } else {
       checksHtml = result.checks.map((c) => {
         const badgeLabel = c.status === 'consistent'
           ? 'Consistent'
-          : (c.status === 'inconsistent' ? 'Inconsistent' : 'Let op');
+          : (c.status === 'inconsistent' ? 'Inconsistent' : 'Note');
         const badgeCls = c.status === 'consistent'
           ? 'badge-ok'
           : (c.status === 'inconsistent' ? 'badge-err' : 'badge-warn');
@@ -70,8 +70,8 @@ export class AnalysisView {
         <table class="mini-table">
           <thead>
             <tr>
-              <th>Incident / Risico</th>
-              <th>Kans</th>
+              <th>Incident / Risk</th>
+              <th>Likelihood</th>
               <th>Asset</th>
               <th>Impact</th>
             </tr>
@@ -88,20 +88,20 @@ export class AnalysisView {
           </tbody>
         </table>
       `
-      : `<p class="muted-text">Geen ongewenste incidenten of risico's in dit diagram.</p>`;
+      : `<p class="muted-text">No unwanted incidents or risks in this diagram.</p>`;
 
     this.analysisContainer.innerHTML = `
       <div class="inspector-section">
         <h3>CORAS Calculus</h3>
-        <label class="checkbox-field" title="Schakel tussen volledig (alle paden gemodelleerd) en incompleet diagram">
+        <label class="checkbox-field" title="Toggle between complete (all paths modeled) and incomplete diagram">
           <input id="chk-complete-diagram" type="checkbox" ${this.store.isCompleteDiagram ? 'checked' : ''} />
-          <span>Diagram is compleet (alle oorzaken gemodelleerd)</span>
+          <span>Diagram is complete (all causes modeled)</span>
         </label>
         ${checksHtml}
       </div>
 
       <div class="inspector-section">
-        <h3>Risico-overzicht (${result.risks.length})</h3>
+        <h3>Risk Overview (${result.risks.length})</h3>
         ${risksHtml}
       </div>
     `;
@@ -125,17 +125,17 @@ export class AnalysisView {
     this.semanticsContainer.innerHTML = `
       <div class="semantics-toolbar">
         <div class="segmented-control">
-          <button class="seg-btn ${lang === 'nl' ? 'active' : ''}" data-sem-lang="nl">Nederlands</button>
           <button class="seg-btn ${lang === 'en' ? 'active' : ''}" data-sem-lang="en">English</button>
+          <button class="seg-btn ${lang === 'nl' ? 'active' : ''}" data-sem-lang="nl">Nederlands</button>
         </div>
-        <button id="btn-copy-semantics" class="btn btn-ghost btn-sm">Kopieer</button>
+        <button id="btn-copy-semantics" class="btn btn-ghost btn-sm">Copy</button>
       </div>
       <p class="muted-text">
-        Automatische schematische vertaling volgens CORAS-semantiek (Solhaug &amp; Stølen, 2013).
+        Automatic schematic translation according to CORAS semantics (Solhaug &amp; Stølen, 2013).
       </p>
       ${statements.length > 0
         ? `<ol class="semantics-list">${statements.map((s) => `<li class="semantics-item">${escapeXml(s)}</li>`).join('')}</ol>`
-        : `<div class="empty-state">Voeg elementen en relaties toe om semantische beschrijvingen te genereren.</div>`}
+        : `<div class="empty-state">Add elements and relations to generate semantic descriptions.</div>`}
     `;
 
     this.semanticsContainer.querySelectorAll('[data-sem-lang]').forEach((btn) => {
@@ -148,9 +148,9 @@ export class AnalysisView {
       const text = statements.map((s, i) => `${i + 1}. ${s}`).join('\n');
       try {
         await navigator.clipboard.writeText(text);
-        this.notify('Semantiek gekopieerd naar klembord.', 'success');
+        this.notify('Semantics copied to clipboard.', 'success');
       } catch {
-        this.notify('Kon niet naar klembord kopiëren.', 'error');
+        this.notify('Could not copy to clipboard.', 'error');
       }
     });
   }

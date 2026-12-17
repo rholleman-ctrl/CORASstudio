@@ -103,7 +103,7 @@ export class ExportService {
     const text = await file.text();
     const parsed = JSON.parse(text);
     if (!parsed || typeof parsed !== 'object' || !parsed.diagrams) {
-      throw new Error('Ongeldig CORAS JSON-bestand: "diagrams"-object ontbreekt.');
+      throw new Error('Invalid CORAS JSON file: missing "diagrams" object.');
     }
     this.store.loadProject(parsed, { resetHistory: true, activeDiagram: 'threat' });
   }

@@ -4,7 +4,7 @@
  */
 import { DEFAULT_LIKELIHOOD_SCALE, DIAGRAM_TYPES } from './corasSpec.js';
 
-export function createEmptyProject(title = 'Nieuw CORAS Project') {
+export function createEmptyProject(title = 'New CORAS Project') {
   const diagrams = {};
   for (const dt of DIAGRAM_TYPES) {
     diagrams[dt.id] = { type: dt.id, nodes: [], edges: [] };
