@@ -1,0 +1,96 @@
+:root {
+  /* Palette */
+  --bg-app: #f4f6f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-hover: #eef2f7;
+  --bg-canvas: #fafbfc;
+
+  --border-light: #e2e8f0;
+  --border-medium: #cbd5e1;
+  --border-focus: #2563eb;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+
+  --status-ok-bg: #ecfdf5;
+  --status-ok-border: #a7f3d0;
+  --status-ok-text: #065f46;
+
+  --status-warn-bg: #fffbeb;
+  --status-warn-border: #fde68a;
+  --status-warn-text: #92400e;
+
+  --status-err-bg: #fef2f2;
+  --status-err-border: #fecaca;
+  --status-err-text: #991b1b;
+
+  /* CORAS Domain Colors */
+  --coras-asset: #c5965f;
+  --coras-threat-red: #b91c1c;
+  --coras-incident-yellow: #facc15;
+  --coras-treatment-green: #4d9a2a;
+  --coras-vuln-red: #c8102e;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.09);
+  --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.16);
+
+  /* Dimensions */
+  --topbar-height: 56px;
+  --diagrambar-height: 44px;
+  --statusbar-height: 28px;
+  --palette-width: 240px;
+  --right-panel-width: 340px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-app: #0b1120;
+  --bg-surface: #111827;
+  --bg-subtle: #1e293b;
+  --bg-hover: #283548;
+  --bg-canvas: #0f172a;
+
+  --border-light: #263244;
+  --border-medium: #3b4b63;
+  --border-focus: #60a5fa;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent-primary: #3b82f6;
+  --accent-primary-hover: #2563eb;
+  --accent-soft: #172554;
+
+  --status-ok-bg: #052e16;
+  --status-ok-border: #166534;
+  --status-ok-text: #86efac;
+
+  --status-warn-bg: #451a03;
+  --status-warn-border: #92400e;
+  --status-warn-text: #fcd34d;
+
+  --status-err-bg: #450a0a;
+  --status-err-border: #991b1b;
+  --status-err-text: #fca5a5;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.6);
+}
